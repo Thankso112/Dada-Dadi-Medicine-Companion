@@ -15,7 +15,11 @@ const { handleResponse } = require('../services/responseService');
 
 const router = express.Router();
 
-const ALLOWED_LANGUAGES = ['hi-IN', 'en-IN', 'bn-IN', 'ta-IN', 'te-IN', 'mr-IN'];
+// The interpret engine supports 11 languages.
+const ALLOWED_LANGUAGES = [
+  'hi-IN', 'en-IN', 'bn-IN', 'ta-IN', 'te-IN', 'mr-IN',
+  'gu-IN', 'kn-IN', 'ml-IN', 'pa-IN', 'or-IN',
+];
 const MAX_TRANSCRIPT = 500;
 
 function fail(res, status, code, message) {
