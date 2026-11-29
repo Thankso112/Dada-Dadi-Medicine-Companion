@@ -1,9 +1,8 @@
-# One-click deploy on Render: New + > Blueprint > pick this repo.
 services:
   - type: web
     name: dadi-dawai-saathi-backend
     runtime: node
-    plan: starter            # persistent disks need a paid plan
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
@@ -13,13 +12,6 @@ services:
       - key: NODE_ENV
         value: production
       - key: DEMO_MODE
-        value: "true"        # set to "false" for real timings
+        value: "true"
       - key: FRONTEND_ORIGIN
-        sync: false          # you type your frontend URL in the Render dashboard
-      - key: DB_PATH
-        value: /var/data/dadi.db   # MUST live on the disk below, or data is lost on redeploy
-    # Persistent disk: keeps the SQLite file between deploys/restarts.
-    disk:
-      name: dadi-data
-      mountPath: /var/data
-      sizeGB: 1
+        sync: false
