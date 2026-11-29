@@ -105,7 +105,7 @@ async function handleResponse(doseId, transcript, language, deps = {}) {
   }
 
   const lang = language || 'en-IN';
-  const interpreted = (await d.interpret(transcript, lang)) || {};
+  const interpreted = (await d.interpret(transcript, lang, { expected_medicine: dose.medicine_name })) || {};
   const intent = interpreted.intent || 'unclear';
   const confidence = Number.isFinite(Number(interpreted.confidence)) ? Number(interpreted.confidence) : 0;
   const followupNeeded = interpreted.followup_needed === true;
